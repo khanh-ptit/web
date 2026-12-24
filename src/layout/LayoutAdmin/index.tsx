@@ -23,11 +23,27 @@ export function LayoutAdmin() {
   const { t } = useAdminTranslate();
 
   const menuItems = [
-    { key: ROUTES.ADMIN.ROOT, icon: <DashboardOutlined />, label: t('menu.dashboard') },
-    { key: ROUTES.ADMIN.ORDERS, icon: <ShoppingCartOutlined />, label: t('menu.orders') },
-    { key: ROUTES.ADMIN.ITEMS, icon: <AppstoreOutlined />, label: t('menu.items') },
+    {
+      key: ROUTES.ADMIN.ROOT,
+      icon: <DashboardOutlined />,
+      label: t('menu.dashboard'),
+    },
+    {
+      key: ROUTES.ADMIN.ORDERS,
+      icon: <ShoppingCartOutlined />,
+      label: t('menu.orders'),
+    },
+    {
+      key: ROUTES.ADMIN.ITEMS,
+      icon: <AppstoreOutlined />,
+      label: t('menu.items'),
+    },
     { key: ROUTES.ADMIN.USERS, icon: <UserOutlined />, label: t('menu.users') },
-    { key: ROUTES.ADMIN.REPORTS, icon: <FileTextOutlined />, label: t('menu.reports') },
+    {
+      key: ROUTES.ADMIN.REPORTS,
+      icon: <FileTextOutlined />,
+      label: t('menu.reports'),
+    },
   ];
 
   return (

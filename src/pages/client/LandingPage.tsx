@@ -1,33 +1,33 @@
-import { Link } from "react-router-dom";
-import { ROUTES } from "../../config/routes.config";
-import { useClientTranslate } from "../../hooks/useTranslate";
+import { Link } from 'react-router-dom';
+import { ROUTES } from '../../config/routes.config';
+import { useClientTranslate } from '../../hooks/useTranslate';
 
 const SAMPLE_ORDERS = [
   {
-    code: "ORD-2026-104",
-    customer: "Nguyễn Minh Anh",
-    amount: "2.450.000 đ",
-    statusKey: "preview.status.completed",
+    code: 'ORD-2026-104',
+    customer: 'Nguyễn Minh Anh',
+    amount: '2.450.000 đ',
+    statusKey: 'preview.status.completed',
     done: true,
   },
   {
-    code: "ORD-2026-105",
-    customer: "Trần Quốc Bảo",
-    amount: "1.180.000 đ",
-    statusKey: "preview.status.shipping",
+    code: 'ORD-2026-105',
+    customer: 'Trần Quốc Bảo',
+    amount: '1.180.000 đ',
+    statusKey: 'preview.status.shipping',
     done: false,
   },
   {
-    code: "ORD-2026-106",
-    customer: "Lê Thảo Vy",
-    amount: "4.920.000 đ",
-    statusKey: "preview.status.completed",
+    code: 'ORD-2026-106',
+    customer: 'Lê Thảo Vy',
+    amount: '4.920.000 đ',
+    statusKey: 'preview.status.completed',
     done: true,
   },
 ];
 
-const CAPABILITY_KEYS = ["unified", "s3", "cdc"] as const;
-const PIPELINE_KEYS = ["merge", "build", "config", "deploy"] as const;
+const CAPABILITY_KEYS = ['unified', 's3', 'cdc'] as const;
+const PIPELINE_KEYS = ['merge', 'build', 'config', 'deploy'] as const;
 
 export function LandingPage() {
   const { t } = useClientTranslate();
@@ -38,35 +38,35 @@ export function LandingPage() {
         <div className="lp-container lp-hero__grid">
           <div>
             <h1 id="hero-heading" className="lp-hero__title">
-              {t("hero.titlePrefix")}{" "}
+              {t('hero.titlePrefix')}{' '}
               <span className="lp-hero__accent">
-                {t("hero.titleHighlight")}
-              </span>{" "}
-              {t("hero.titleSuffix")}
+                {t('hero.titleHighlight')}
+              </span>{' '}
+              {t('hero.titleSuffix')}
             </h1>
-            <p className="lp-hero__desc">{t("hero.description")}</p>
+            <p className="lp-hero__desc">{t('hero.description')}</p>
             <div className="lp-hero__actions">
               <Link to={ROUTES.ADMIN.LOGIN} className="lp-btn lp-btn--primary">
-                {t("hero.primaryCta")}
+                {t('hero.primaryCta')}
               </Link>
               <a href="#architecture" className="lp-btn lp-btn--secondary">
-                {t("hero.secondaryCta")}
+                {t('hero.secondaryCta')}
               </a>
             </div>
           </div>
 
-          <aside className="lp-preview" aria-label={t("preview.ariaLabel")}>
+          <aside className="lp-preview" aria-label={t('preview.ariaLabel')}>
             <div className="lp-preview__bar">
-              <span className="lp-preview__title">{t("preview.title")}</span>
-              <span className="lp-preview__meta">{t("preview.meta")}</span>
+              <span className="lp-preview__title">{t('preview.title')}</span>
+              <span className="lp-preview__meta">{t('preview.meta')}</span>
             </div>
             <table className="lp-table">
               <thead>
                 <tr>
-                  <th>{t("preview.columns.code")}</th>
-                  <th>{t("preview.columns.customer")}</th>
-                  <th>{t("preview.columns.amount")}</th>
-                  <th>{t("preview.columns.status")}</th>
+                  <th>{t('preview.columns.code')}</th>
+                  <th>{t('preview.columns.customer')}</th>
+                  <th>{t('preview.columns.amount')}</th>
+                  <th>{t('preview.columns.status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -78,7 +78,7 @@ export function LandingPage() {
                     <td>
                       <span
                         className={`lp-status ${
-                          row.done ? "lp-status--done" : "lp-status--progress"
+                          row.done ? 'lp-status--done' : 'lp-status--progress'
                         }`}
                       >
                         {t(row.statusKey)}
@@ -100,9 +100,9 @@ export function LandingPage() {
         <div className="lp-container lp-split">
           <div id="capabilities">
             <h2 id="capabilities-heading" className="lp-section__title">
-              {t("architecture.title")}
+              {t('architecture.title')}
             </h2>
-            <p className="lp-section__desc">{t("architecture.description")}</p>
+            <p className="lp-section__desc">{t('architecture.description')}</p>
           </div>
 
           <div className="lp-feature-list">
@@ -124,9 +124,9 @@ export function LandingPage() {
         <div className="lp-container">
           <div style={{ maxWidth: 620 }}>
             <h2 id="cicd-heading" className="lp-section__title">
-              {t("cicd.title")}
+              {t('cicd.title')}
             </h2>
-            <p className="lp-section__desc">{t("cicd.description")}</p>
+            <p className="lp-section__desc">{t('cicd.description')}</p>
           </div>
 
           <div className="lp-flow">
@@ -146,15 +146,15 @@ export function LandingPage() {
 
       <section
         className="lp-section lp-section--subtle"
-        aria-label={t("cta.title")}
+        aria-label={t('cta.title')}
       >
         <div className="lp-container lp-cta">
           <div>
-            <h2 className="lp-cta__title">{t("cta.title")}</h2>
-            <p className="lp-cta__desc">{t("cta.description")}</p>
+            <h2 className="lp-cta__title">{t('cta.title')}</h2>
+            <p className="lp-cta__desc">{t('cta.description')}</p>
           </div>
           <Link to="/admin/login" className="lp-btn lp-btn--primary">
-            {t("cta.button")}
+            {t('cta.button')}
           </Link>
         </div>
       </section>

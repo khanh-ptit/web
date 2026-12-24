@@ -1,12 +1,12 @@
-import useSWR from "swr";
+import useSWR from 'swr';
 import {
   userService,
   type UserListQuery,
-} from "../services/admin/user.service";
+} from '../services/admin/user.service';
 
 export function useUsersList(query: UserListQuery) {
   return useSWR(
-    ["users-list", query.page, query.limit, query.keyword ?? ""],
+    ['users-list', query.page, query.limit, query.keyword ?? ''],
     () => userService.getUsers(query),
     {
       keepPreviousData: true,
@@ -17,7 +17,7 @@ export function useUsersList(query: UserListQuery) {
 
 export function useUserDetail(userId: number | null) {
   return useSWR(
-    userId !== null ? ["user-detail", userId] : null,
+    userId !== null ? ['user-detail', userId] : null,
     ([, id]) => userService.getUserById(id),
     {
       revalidateOnFocus: false,

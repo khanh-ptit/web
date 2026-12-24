@@ -131,7 +131,9 @@ export function LanguageSwitcher() {
                     <FlagIcon lang={item.code} />
                     <span>{item.label}</span>
                   </span>
-                  {isSelected && <span className="lang-switcher__check">✓</span>}
+                  {isSelected && (
+                    <span className="lang-switcher__check">✓</span>
+                  )}
                 </button>
               </li>
             );

@@ -41,7 +41,7 @@ FE/
     │   └── admin/           # LoginPage, DashboardPage, UsersPage
     ├── routes/              # Định nghĩa routes (client + admin)
     ├── services/
-    │   ├── http.ts          # Axios instance dùng chung (gắn baseURL + header lang)
+    │   ├── http.ts          # Axios instance dùng chung (baseURL, header lang, response unwrap)
     │   ├── client/          # API client cho phần public
     │   └── admin/           # user.service.ts (GET /users/list, GET /users/:id, POST /users)
     ├── styles/
@@ -52,7 +52,7 @@ FE/
     ├── context/
     │   └── ThemeContext.tsx # ThemeProvider & useTheme (Light/Dark mode, lưu lqk_theme)
     ├── helpers/
-    │   └── date.helper.ts   # formatVietnamDate, formatVietnamDateTime (Asia/Ho_Chi_Minh)
+    │   └── date.helper.ts   # dayjs(value).format() tự động chuyển UTC -> local timezone
     └── utils/
 ```
 

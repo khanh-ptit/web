@@ -51,6 +51,7 @@ export function UsersPage() {
     {
       title: t('users.columns.createdAt'),
       dataIndex: 'createdAt',
+      valueType: 'datetime',
     },
     {
       title: t('users.columns.actions'),

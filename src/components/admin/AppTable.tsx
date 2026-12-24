@@ -7,8 +7,10 @@ export type AppColumnType<T> = ColumnType<T> & {
   valueType?: 'date' | 'datetime';
 };
 
-interface AppTableProps<T extends object>
-  extends Omit<TableProps<T>, 'columns' | 'pagination'> {
+interface AppTableProps<T extends object> extends Omit<
+  TableProps<T>,
+  'columns' | 'pagination'
+> {
   columns: AppColumnType<T>[];
   showStt?: boolean;
   page?: number;

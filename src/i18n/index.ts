@@ -13,8 +13,7 @@ const savedLang =
   typeof window !== 'undefined'
     ? window.localStorage.getItem(STORAGE_KEYS.LANG)
     : null;
-const initialLang: AppLanguage =
-  savedLang === 'en' ? 'en' : DEFAULT_LANGUAGE;
+const initialLang: AppLanguage = savedLang === 'en' ? 'en' : DEFAULT_LANGUAGE;
 
 i18n.use(initReactI18next).init({
   resources: {

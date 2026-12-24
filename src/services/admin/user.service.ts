@@ -1,4 +1,4 @@
-import { httpClient, type ApiResponse } from "../http";
+import { httpClient, type ApiResponse } from '../http';
 
 export interface UserDto {
   id: number;
@@ -40,7 +40,7 @@ export interface CreateUserPayload {
 export const userService = {
   async getUsers(params: UserListQuery): Promise<UserListResponse> {
     const res = await httpClient.get<never, ApiResponse<UserListResponse>>(
-      "/users/list",
+      '/users/list',
       { params },
     );
     return res.data;
@@ -55,7 +55,7 @@ export const userService = {
 
   async createUser(payload: CreateUserPayload): Promise<UserDto> {
     const res = await httpClient.post<never, ApiResponse<UserDto>>(
-      "/users",
+      '/users',
       payload,
     );
     return res.data;

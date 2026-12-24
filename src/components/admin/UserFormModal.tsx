@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { Form, Input, Modal, message } from "antd";
+import { useState } from 'react';
+import { Form, Input, Modal, message } from 'antd';
 import {
   userService,
   type CreateUserPayload,
-} from "../../services/admin/user.service";
-import { useAdminTranslate } from "../../hooks/useTranslate";
+} from '../../services/admin/user.service';
+import { useAdminTranslate } from '../../hooks/useTranslate';
 
 interface UserFormModalProps {
   open: boolean;
@@ -26,17 +26,17 @@ export function UserFormModal({
       const values = await form.validateFields();
       setSubmitting(true);
       await userService.createUser(values);
-      message.success(t("users.modal.createSuccess"));
+      message.success(t('users.modal.createSuccess'));
       form.resetFields();
       onCreated();
       onClose();
     } catch (error) {
-      if (error && typeof error === "object" && "errorFields" in error) {
+      if (error && typeof error === 'object' && 'errorFields' in error) {
         return;
       }
       const errMsg =
         (error as { response?: { data?: { message?: string } } })?.response
-          ?.data?.message || t("users.modal.createError");
+          ?.data?.message || t('users.modal.createError');
       message.error(errMsg);
     } finally {
       setSubmitting(false);
@@ -51,9 +51,9 @@ export function UserFormModal({
   return (
     <Modal
       open={open}
-      title={t("users.modal.createTitle")}
-      okText={t("users.modal.submit")}
-      cancelText={t("users.modal.cancel")}
+      title={t('users.modal.createTitle')}
+      okText={t('users.modal.submit')}
+      cancelText={t('users.modal.cancel')}
       confirmLoading={submitting}
       onOk={handleSubmit}
       onCancel={handleCancel}
@@ -62,9 +62,9 @@ export function UserFormModal({
       <Form form={form} layout="vertical" style={{ marginTop: 16 }}>
         <Form.Item
           name="name"
-          label={t("users.modal.fields.name")}
+          label={t('users.modal.fields.name')}
           rules={[
-            { required: true, message: t("users.modal.validation.required") },
+            { required: true, message: t('users.modal.validation.required') },
           ]}
         >
           <Input />
@@ -72,9 +72,9 @@ export function UserFormModal({
 
         <Form.Item
           name="username"
-          label={t("users.modal.fields.username")}
+          label={t('users.modal.fields.username')}
           rules={[
-            { required: true, message: t("users.modal.validation.required") },
+            { required: true, message: t('users.modal.validation.required') },
           ]}
         >
           <Input />
@@ -82,12 +82,12 @@ export function UserFormModal({
 
         <Form.Item
           name="email"
-          label={t("users.modal.fields.email")}
+          label={t('users.modal.fields.email')}
           rules={[
-            { required: true, message: t("users.modal.validation.required") },
+            { required: true, message: t('users.modal.validation.required') },
             {
-              type: "email",
-              message: t("users.modal.validation.invalidEmail"),
+              type: 'email',
+              message: t('users.modal.validation.invalidEmail'),
             },
           ]}
         >
@@ -96,9 +96,9 @@ export function UserFormModal({
 
         <Form.Item
           name="phone"
-          label={t("users.modal.fields.phone")}
+          label={t('users.modal.fields.phone')}
           rules={[
-            { required: true, message: t("users.modal.validation.required") },
+            { required: true, message: t('users.modal.validation.required') },
           ]}
         >
           <Input />
@@ -106,9 +106,9 @@ export function UserFormModal({
 
         <Form.Item
           name="password"
-          label={t("users.modal.fields.password")}
+          label={t('users.modal.fields.password')}
           rules={[
-            { required: true, message: t("users.modal.validation.required") },
+            { required: true, message: t('users.modal.validation.required') },
           ]}
         >
           <Input.Password />
