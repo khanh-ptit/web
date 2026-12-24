@@ -27,3 +27,5 @@ httpClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+httpClient.interceptors.response.use((response) => response.data);

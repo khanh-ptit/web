@@ -39,20 +39,25 @@ export interface CreateUserPayload {
 
 export const userService = {
   async getUsers(params: UserListQuery): Promise<UserListResponse> {
-    const res = await httpClient.get<ApiResponse<UserListResponse>>(
+    const res = await httpClient.get<never, ApiResponse<UserListResponse>>(
       "/users/list",
       { params },
     );
-    return res.data.data;
+    return res.data;
   },
 
   async getUserById(id: number): Promise<UserDto> {
-    const res = await httpClient.get<ApiResponse<UserDto>>(`/users/${id}`);
-    return res.data.data;
+    const res = await httpClient.get<never, ApiResponse<UserDto>>(
+      `/users/${id}`,
+    );
+    return res.data;
   },
 
   async createUser(payload: CreateUserPayload): Promise<UserDto> {
-    const res = await httpClient.post<ApiResponse<UserDto>>("/users", payload);
-    return res.data.data;
+    const res = await httpClient.post<never, ApiResponse<UserDto>>(
+      "/users",
+      payload,
+    );
+    return res.data;
   },
 };
