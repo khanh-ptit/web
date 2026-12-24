@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "architecture": "Architecture",
+    "capabilities": "Capabilities",
+    "cicd": "CI/CD GitOps",
+    "adminPortal": "Admin Portal"
+  },
+  "hero": {
+    "titlePrefix": "Manage",
+    "titleHighlight": "orders & reports",
+    "titleSuffix": "on Microservices Architecture",
+    "description": "A unified platform syncing data from PostgreSQL and MongoDB via Change Data Capture, storing documents on Amazon S3, and streaming high-volume reports.",
+    "primaryCta": "Sign in to Admin",
+    "secondaryCta": "Explore Architecture"
+  },
+  "preview": {
+    "ariaLabel": "Sample synced orders preview",
+    "title": "Latest CDC Synced Orders",
+    "meta": "PostgreSQL · MongoDB",
+    "columns": {
+      "code": "Order Code",
+      "customer": "Customer",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "status": {
+      "completed": "Completed",
+      "shipping": "Shipping"
+    }
+  },
+  "architecture": {
+    "title": "Decoupled domains, optimized reporting queries",
+    "description": "Each microservice owns its database, communicates internally over NATS, and feeds analytical tables asynchronously without cross-service joins.",
+    "items": {
+      "unified": {
+        "title": "Centralized User, Item & Order management",
+        "body": "PostgreSQL powers users and items while MongoDB stores multi-line orders, all routed through Kong API Gateway."
+      },
+      "s3": {
+        "title": "Secure document storage on AWS S3",
+        "body": "Upload and manage order attachments directly to Amazon S3 via Presigned URLs without bottlenecking backend services."
+      },
+      "cdc": {
+        "title": "Real-time CDC & Chunk Stream Export",
+        "body": "Database changes from PostgreSQL and MongoDB flow through Debezium into the reporting layer with memory-safe chunk streaming."
+      }
+    }
+  },
+  "cicd": {
+    "title": "Automated deployment with Jenkins & Portainer",
+    "description": "Every release flows through a GitOps configuration repository for clear version tracking and instant rollback.",
+    "steps": {
+      "merge": {
+        "title": "Merge to develop",
+        "desc": "GitLab triggers a Jenkins webhook automatically whenever new code is merged."
+      },
+      "build": {
+        "title": "Build Docker Image",
+        "desc": "Compiles NestJS/React sources and tags images with the short commit hash."
+      },
+      "config": {
+        "title": "Update GitOps Config",
+        "desc": "Commits the updated image tag to the config repo instead of manual SSH."
+      },
+      "deploy": {
+        "title": "Auto Deploy on EC2",
+        "desc": "Portainer detects config changes, pulls the new image, and restarts containers."
+      }
+    }
+  },
+  "cta": {
+    "title": "Access the administration portal",
+    "description": "Sign in with JWT to manage users, items, orders, S3 files, and export reports.",
+    "button": "Open Admin Portal"
+  },
+  "footer": {
+    "tagline": "Microservices & CDC Learning Platform.",
+    "login": "Admin Sign In"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "architecture": "Kiến trúc",
+    "capabilities": "Tính năng",
+    "cicd": "CI/CD GitOps",
+    "adminPortal": "Vào trang quản trị"
+  },
+  "hero": {
+    "titlePrefix": "Quản trị",
+    "titleHighlight": "đơn hàng & báo cáo",
+    "titleSuffix": "trên kiến trúc Microservices",
+    "description": "Nền tảng kết nối đồng bộ dữ liệu từ PostgreSQL và MongoDB qua Change Data Capture, lưu trữ hồ sơ trên Amazon S3 và xuất báo cáo hiệu năng cao theo luồng dữ liệu.",
+    "primaryCta": "Đăng nhập quản trị",
+    "secondaryCta": "Tìm hiểu kiến trúc"
+  },
+  "preview": {
+    "ariaLabel": "Bảng minh họa dữ liệu đơn hàng",
+    "title": "Dữ liệu đồng bộ CDC gần nhất",
+    "meta": "PostgreSQL · MongoDB",
+    "columns": {
+      "code": "Mã đơn",
+      "customer": "Khách hàng",
+      "amount": "Giá trị",
+      "status": "Trạng thái"
+    },
+    "status": {
+      "completed": "Hoàn tất",
+      "shipping": "Đang giao"
+    }
+  },
+  "architecture": {
+    "title": "Tách biệt nghiệp vụ, tối ưu truy vấn báo cáo",
+    "description": "Mỗi dịch vụ vận hành độc lập trên cơ sở dữ liệu riêng, giao tiếp nội bộ qua NATS và tổng hợp số liệu sang tầng báo cáo mà không cần join trực tiếp giữa các service.",
+    "items": {
+      "unified": {
+        "title": "Quản lý tập trung User, Item và Order",
+        "body": "Tách biệt PostgreSQL cho danh mục & người dùng, MongoDB cho đơn hàng nhiều chi tiết, định tuyến thống nhất qua Kong API Gateway."
+      },
+      "s3": {
+        "title": "Lưu trữ hồ sơ an toàn trên AWS S3",
+        "body": "Tải lên và tra cứu chứng từ, hồ sơ đơn hàng trực tiếp bằng Presigned URL, không làm nghẽn băng thông máy chủ ứng dụng."
+      },
+      "cdc": {
+        "title": "Đồng bộ CDC & Xuất báo cáo theo luồng",
+        "body": "Dữ liệu thay đổi từ PostgreSQL và MongoDB được đẩy qua Debezium sang tầng báo cáo, hỗ trợ xuất file lớn bằng chunk stream."
+      }
+    }
+  },
+  "cicd": {
+    "title": "Quy trình triển khai tự động với Jenkins & Portainer",
+    "description": "Mọi thay đổi đều đi qua kho cấu hình GitOps để dễ dàng kiểm soát phiên bản và khôi phục nhanh khi cần.",
+    "steps": {
+      "merge": {
+        "title": "Merge nhánh develop",
+        "desc": "GitLab gửi webhook tự động sang Jenkins ngay khi có bản cập nhật mới."
+      },
+      "build": {
+        "title": "Đóng gói Docker Image",
+        "desc": "Build source NestJS/React và gắn tag theo mã commit ngắn để dễ truy vết."
+      },
+      "config": {
+        "title": "Cập nhật cấu hình GitOps",
+        "desc": "Ghi nhận phiên bản image mới vào kho cấu hình thay cho thao tác SSH thủ công."
+      },
+      "deploy": {
+        "title": "Tự động triển khai EC2",
+        "desc": "Portainer phát hiện thay đổi cấu hình, kéo image mới và khởi chạy lại dịch vụ."
+      }
+    }
+  },
+  "cta": {
+    "title": "Truy cập cổng quản trị hệ thống",
+    "description": "Đăng nhập bằng tài khoản JWT để quản lý người dùng, sản phẩm, đơn hàng và xuất báo cáo.",
+    "button": "Vào trang quản trị"
+  },
+  "footer": {
+    "tagline": "Nền tảng học Microservices & CDC.",
+    "login": "Đăng nhập quản trị"
+  }
+}

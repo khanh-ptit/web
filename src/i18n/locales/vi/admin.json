@@ -1,0 +1,84 @@
+{
+  "brandSuffix": "Admin",
+  "headerTitle": "Hệ thống Quản trị Microservices",
+  "logout": "Đăng xuất",
+  "common": {
+    "stt": "STT"
+  },
+  "menu": {
+    "dashboard": "Tổng quan",
+    "orders": "Đơn hàng",
+    "items": "Sản phẩm",
+    "users": "Người dùng",
+    "reports": "Báo cáo CDC"
+  },
+  "login": {
+    "title": "Đăng nhập Quản trị",
+    "subtitle": "Xác thực JWT qua user-service (Access + Refresh Token)",
+    "usernameLabel": "Tài khoản",
+    "usernamePlaceholder": "admin",
+    "usernameRequired": "Vui lòng nhập tài khoản",
+    "passwordLabel": "Mật khẩu",
+    "passwordRequired": "Vui lòng nhập mật khẩu",
+    "submit": "Đăng nhập",
+    "backToLanding": "← Quay lại Landing Page"
+  },
+  "dashboard": {
+    "title": "Tổng quan hệ thống",
+    "description": "Khung trang quản trị Ant Design đã sẵn sàng để gắn API CRUD User, Item, Order, Upload S3 và Xuất báo cáo CDC.",
+    "stats": {
+      "services": "Dịch vụ kết nối",
+      "cdc": "Luồng CDC",
+      "storage": "Lưu trữ hồ sơ"
+    }
+  },
+  "users": {
+    "title": "Quản lý người dùng",
+    "subtitle": "Danh sách tài khoản từ user-service (PostgreSQL)",
+    "searchPlaceholder": "Tìm theo tên, username, email...",
+    "createButton": "Tạo người dùng",
+    "refreshButton": "Làm mới",
+    "fetchError": "Không thể tải danh sách người dùng",
+    "columns": {
+      "stt": "STT",
+      "id": "ID",
+      "name": "Họ tên",
+      "username": "Tên đăng nhập",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Ngưng hoạt động"
+    },
+    "actions": {
+      "viewDetail": "Chi tiết"
+    },
+    "modal": {
+      "createTitle": "Tạo người dùng mới",
+      "cancel": "Hủy",
+      "submit": "Tạo mới",
+      "createSuccess": "Tạo người dùng thành công",
+      "createError": "Tạo người dùng thất bại",
+      "fields": {
+        "name": "Họ tên",
+        "username": "Tên đăng nhập",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "password": "Mật khẩu"
+      },
+      "validation": {
+        "required": "Trường này là bắt buộc",
+        "invalidEmail": "Email không đúng định dạng"
+      }
+    },
+    "detail": {
+      "title": "Chi tiết người dùng",
+      "updatedAt": "Cập nhật lần cuối",
+      "loadError": "Không thể tải thông tin chi tiết"
+    }
+  }
+}

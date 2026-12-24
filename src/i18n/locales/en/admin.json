@@ -1,0 +1,84 @@
+{
+  "brandSuffix": "Admin",
+  "headerTitle": "Microservices Administration Portal",
+  "logout": "Sign out",
+  "common": {
+    "stt": "No."
+  },
+  "menu": {
+    "dashboard": "Overview",
+    "orders": "Orders",
+    "items": "Items",
+    "users": "Users",
+    "reports": "CDC Reports"
+  },
+  "login": {
+    "title": "Admin Sign In",
+    "subtitle": "JWT authentication via user-service (Access + Refresh Token)",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "admin",
+    "usernameRequired": "Please enter your username",
+    "passwordLabel": "Password",
+    "passwordRequired": "Please enter your password",
+    "submit": "Sign in",
+    "backToLanding": "← Back to Landing Page"
+  },
+  "dashboard": {
+    "title": "System Overview",
+    "description": "Ant Design admin shell is ready for User, Item, Order CRUD APIs, S3 file uploads, and CDC report exports.",
+    "stats": {
+      "services": "Connected Services",
+      "cdc": "CDC Pipeline",
+      "storage": "File Storage"
+    }
+  },
+  "users": {
+    "title": "User Management",
+    "subtitle": "Accounts synced from user-service (PostgreSQL)",
+    "searchPlaceholder": "Search by name, username, email...",
+    "createButton": "Create User",
+    "refreshButton": "Refresh",
+    "fetchError": "Failed to load user list",
+    "columns": {
+      "stt": "No.",
+      "id": "ID",
+      "name": "Full Name",
+      "username": "Username",
+      "email": "Email",
+      "phone": "Phone",
+      "status": "Status",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "viewDetail": "Detail"
+    },
+    "modal": {
+      "createTitle": "Create New User",
+      "cancel": "Cancel",
+      "submit": "Create",
+      "createSuccess": "User created successfully",
+      "createError": "Failed to create user",
+      "fields": {
+        "name": "Full Name",
+        "username": "Username",
+        "email": "Email",
+        "phone": "Phone",
+        "password": "Password"
+      },
+      "validation": {
+        "required": "This field is required",
+        "invalidEmail": "Invalid email format"
+      }
+    },
+    "detail": {
+      "title": "User Detail",
+      "updatedAt": "Last Updated",
+      "loadError": "Failed to load user detail"
+    }
+  }
+}
