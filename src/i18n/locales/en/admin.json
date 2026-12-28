@@ -10,6 +10,7 @@
     "orders": "Orders",
     "items": "Items",
     "users": "Users",
+    "importHistory": "Import History",
     "reports": "CDC Reports"
   },
   "login": {
@@ -37,6 +38,10 @@
     "subtitle": "Accounts synced from user-service (PostgreSQL)",
     "searchPlaceholder": "Search by name, username, email...",
     "createButton": "Create User",
+    "importButton": "Import Excel",
+    "exportButton": "Export Excel",
+    "exportFilePrefix": "users-list",
+    "exportError": "Failed to export Excel file",
     "refreshButton": "Refresh",
     "fetchError": "Failed to load user list",
     "columns": {
@@ -79,6 +84,42 @@
       "title": "User Detail",
       "updatedAt": "Last Updated",
       "loadError": "Failed to load user detail"
+    },
+    "importModal": {
+      "title": "Import Users from Excel",
+      "downloadTemplate": "Download Template (.xlsx)",
+      "templateError": "Failed to download template",
+      "dragText": "Click or drag an .xlsx file here",
+      "dragHint": "Supports .xlsx files matching the template columns",
+      "selectFileWarning": "Please select an .xlsx file first",
+      "submit": "Start Import",
+      "cancel": "Close",
+      "importSuccess": "Imported {{success}}/{{total}} rows successfully",
+      "importError": "Failed to import users",
+      "summary": "Total: {{total}} | Success: {{success}} | Errors: {{error}}",
+      "rowColumn": "Row",
+      "messageColumn": "Error Message"
+    }
+  },
+  "importHistory": {
+    "title": "Import History",
+    "subtitle": "Track Excel import runs and download row-by-row result files",
+    "searchPlaceholder": "Search by file name...",
+    "fetchError": "Failed to load import history",
+    "downloadButton": "Download Result",
+    "downloadError": "Failed to download result file",
+    "categories": {
+      "all": "All Categories"
+    },
+    "columns": {
+      "category": "Category",
+      "originalFileName": "Original File",
+      "totalCount": "Total",
+      "successCount": "Success",
+      "errorCount": "Failed",
+      "createdBy": "Imported By",
+      "createdAt": "Imported At",
+      "actions": "Result File"
     }
   }
 }

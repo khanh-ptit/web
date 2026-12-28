@@ -6,6 +6,7 @@ import { LandingPage } from '../pages/client/LandingPage';
 import { LoginPage } from '../pages/admin/LoginPage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
 import { UsersPage } from '../pages/admin/UsersPage';
+import { ImportHistoryPage } from '../pages/admin/ImportHistoryPage';
 
 export const routes: RouteObject[] = [
   {
@@ -33,6 +34,10 @@ export const routes: RouteObject[] = [
       {
         path: 'users',
         element: <UsersPage />,
+      },
+      {
+        path: 'import-history',
+        element: <ImportHistoryPage />,
       },
       {
         path: '*',

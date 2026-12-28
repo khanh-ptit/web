@@ -1,12 +1,21 @@
 import { useState } from 'react';
-import { Alert, Button, Input, Space, Tag, Typography } from 'antd';
-import { EyeOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
+import dayjs from 'dayjs';
+import { Alert, Button, Input, Space, Tag, Typography, message } from 'antd';
+import {
+  DownloadOutlined,
+  EyeOutlined,
+  PlusOutlined,
+  ReloadOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
 import { useUsersList } from '../../hooks/useUsers';
 import { useAdminTranslate } from '../../hooks/useTranslate';
-import type { UserDto } from '../../services/admin/user.service';
+import { userService, type UserDto } from '../../services/admin/user.service';
+import { triggerBlobDownload } from '../../helpers/download.helper';
 import { AppTable, type AppColumnType } from '../../components/admin/AppTable';
 import { UserFormModal } from '../../components/admin/UserFormModal';
 import { UserDetailDrawer } from '../../components/admin/UserDetailDrawer';
+import { UserImportModal } from '../../components/admin/UserImportModal';
 
 export function UsersPage() {
   const { t } = useAdminTranslate();
@@ -14,7 +23,27 @@ export function UsersPage() {
   const [limit, setLimit] = useState(10);
   const [keyword, setKeyword] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [detailUserId, setDetailUserId] = useState<number | null>(null);
+
+  const handleExport = async () => {
+    try {
+      setExporting(true);
+      const blob = await userService.exportUsers({
+        keyword: keyword || undefined,
+      });
+      const timestamp = dayjs().format('YYYYMMDD_HHmmss');
+      triggerBlobDownload(
+        blob,
+        `${t('users.exportFilePrefix')}_${timestamp}.xlsx`,
+      );
+    } catch {
+      message.error(t('users.exportError'));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const { data, error, isLoading, mutate } = useUsersList({
     page,
@@ -104,6 +133,16 @@ export function UsersPage() {
           <Button icon={<ReloadOutlined />} onClick={() => void mutate()}>
             {t('users.refreshButton')}
           </Button>
+          <Button icon={<UploadOutlined />} onClick={() => setImportOpen(true)}>
+            {t('users.importButton')}
+          </Button>
+          <Button
+            icon={<DownloadOutlined />}
+            loading={exporting}
+            onClick={() => void handleExport()}
+          >
+            {t('users.exportButton')}
+          </Button>
           <Button
             type="primary"
             icon={<PlusOutlined />}
@@ -141,6 +180,12 @@ export function UsersPage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         onCreated={() => void mutate()}
+      />
+
+      <UserImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImported={() => void mutate()}
       />
 
       <UserDetailDrawer

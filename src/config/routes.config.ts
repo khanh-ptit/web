@@ -7,5 +7,6 @@ export const ROUTES = {
     ITEMS: '/admin/items',
     USERS: '/admin/users',
     REPORTS: '/admin/reports',
+    IMPORT_HISTORY: '/admin/import-history',
   },
 } as const;

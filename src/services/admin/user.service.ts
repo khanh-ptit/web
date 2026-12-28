@@ -37,6 +37,20 @@ export interface CreateUserPayload {
   password: string;
 }
 
+export interface ImportRowErrorDto {
+  rowNumber: number;
+  message: string;
+}
+
+export interface ImportResultDto {
+  totalCount: number;
+  successCount: number;
+  errorCount: number;
+  errors: ImportRowErrorDto[];
+  importLogId?: number;
+  logFileName?: string;
+}
+
 export const userService = {
   async getUsers(params: UserListQuery): Promise<UserListResponse> {
     const res = await httpClient.get<never, ApiResponse<UserListResponse>>(
@@ -57,6 +71,34 @@ export const userService = {
     const res = await httpClient.post<never, ApiResponse<UserDto>>(
       '/users',
       payload,
+    );
+    return res.data;
+  },
+
+  async exportUsers(params?: UserListQuery): Promise<Blob> {
+    return httpClient.get<never, Blob>('/users/export-list', {
+      params,
+      responseType: 'blob',
+    });
+  },
+
+  async downloadImportTemplate(): Promise<Blob> {
+    return httpClient.get<never, Blob>('/users/template-import/3', {
+      responseType: 'blob',
+    });
+  },
+
+  async importUsers(file: File): Promise<ImportResultDto> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await httpClient.post<never, ApiResponse<ImportResultDto>>(
+      '/users/import',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      },
     );
     return res.data;
   },

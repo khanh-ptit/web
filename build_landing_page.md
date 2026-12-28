@@ -22,7 +22,8 @@ FE/
     │   └── theme.config.ts  # THEME_COLORS, ANTD_THEME & applyThemeCssVars() (nguồn màu duy nhất)
     ├── hooks/
     │   ├── useTranslate.ts  # useTranslate, useClientTranslate, useAdminTranslate
-    │   └── useUsers.ts      # useSWR hooks: useUsersList, useUserDetail
+    │   ├── useUsers.ts      # useSWR hooks: useUsersList, useUserDetail
+    │   └── useImportLogs.ts # useSWR hook: useImportLogs
     ├── i18n/
     │   ├── index.ts         # Cấu hình i18next (namespaces: client, admin; lưu lqk_lang)
     │   └── locales/
@@ -32,18 +33,18 @@ FE/
     │   ├── AllRoutes/       # Render route tree bằng useRoutes
     │   ├── common/          # LanguageSwitcher (2 cờ VI/EN), ThemeSwitcher (Light/Dark), DateText (giờ VN)
     │   ├── client/          # LandingHeader, LandingFooter
-    │   └── admin/           # AppTable (tự động STT + format ngày VN), UserFormModal, UserDetailDrawer
+    │   └── admin/           # AppTable, UserFormModal, UserDetailDrawer, UserImportModal
     ├── layout/
     │   ├── LayoutClient/    # Layout cho Landing Page (Header + Main + Footer)
     │   └── LayoutAdmin/     # Layout cho Admin (Antd Sider + Header + LanguageSwitcher + Content)
     ├── pages/
     │   ├── client/          # LandingPage.tsx (Hero + bảng preview CDC + Kiến trúc + CI/CD + CTA)
-    │   └── admin/           # LoginPage, DashboardPage, UsersPage
+    │   └── admin/           # LoginPage, DashboardPage, UsersPage, ImportHistoryPage
     ├── routes/              # Định nghĩa routes (client + admin)
     ├── services/
     │   ├── http.ts          # Axios instance dùng chung (baseURL, header lang, response unwrap)
     │   ├── client/          # API client cho phần public
-    │   └── admin/           # user.service.ts (GET /users/list, GET /users/:id, POST /users)
+    │   └── admin/           # user.service.ts, import-log.service.ts
     ├── styles/
     │   ├── tokens.css       # Design tokens (radius, shadow, fallback màu)
     │   ├── common.css       # Utility & LanguageSwitcher styles
@@ -52,7 +53,8 @@ FE/
     ├── context/
     │   └── ThemeContext.tsx # ThemeProvider & useTheme (Light/Dark mode, lưu lqk_theme)
     ├── helpers/
-    │   └── date.helper.ts   # dayjs(value).format() tự động chuyển UTC -> local timezone
+    │   ├── date.helper.ts     # dayjs(value).format() tự động chuyển UTC -> local timezone
+    │   └── download.helper.ts # triggerBlobDownload tải file Blob/Excel
     └── utils/
 ```
 
@@ -90,7 +92,8 @@ FE/
 - [x] Xây dựng Landing Page Semantic HTML (Hero + bảng dữ liệu CDC mẫu, Kiến trúc 2 cột, Quy trình CI/CD GitOps, CTA) và tinh chỉnh rule typography trong `impeccable`.
 - [x] Tạo khung Admin (`LayoutAdmin`, `LoginPage`, `DashboardPage`) dùng `antd` với `ConfigProvider` bọc tại `App.tsx` đọc từ `theme.config.ts` (Primary Đỏ / Secondary Cam).
 - [x] Tích hợp `i18next` + `react-i18next` chia 2 module (`client` / `admin`), hook `useTranslate` (`useClientTranslate`, `useAdminTranslate`) và dropdown chuyển ngôn ngữ 2 cờ `VI` / `EN` trên header.
-- [x] Màn hình quản lý **User** (`/admin/users`): dùng `useSWR` + `axios` (`user.service.ts`), danh sách phân trang/tìm kiếm, modal tạo mới (`POST /users`) và drawer xem chi tiết (`GET /users/:id`).
+- [x] Màn hình quản lý **User** (`/admin/users`): dùng `useSWR` + `axios` (`user.service.ts`), danh sách phân trang/tìm kiếm, modal tạo mới (`POST /users`), drawer xem chi tiết (`GET /users/:id`), **Xuất Excel** (`GET /users/export-list`) và **Nhập Excel + Tải template** (`POST /users/import`, `GET /users/template-import/3`).
+- [x] Màn hình **Lịch sử nhập** (`/admin/import-history`): lọc theo `category` (`USER` / `ITEM` / `ORDER`), tìm kiếm, hiển thị thống kê và tải file kết quả `.xlsx` (`GET /users/import-logs`, `GET /users/import-logs/:id/download`); tự động redirect sau khi import xong.
 - [x] Hỗ trợ **Dark Mode** đồng bộ trên cả Client (Landing Page) và Admin (`antd` `darkAlgorithm` + `ThemeContext` + `ThemeSwitcher` trên header).
 - [ ] Tích hợp API đăng nhập JWT (`accessToken` + `refreshToken`) từ `user-service`.
 - [ ] Xây dựng các màn hình CRUD `Item`, `Order` + Upload hồ sơ S3 + Xuất báo cáo chunk stream.

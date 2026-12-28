@@ -10,6 +10,7 @@
     "orders": "Đơn hàng",
     "items": "Sản phẩm",
     "users": "Người dùng",
+    "importHistory": "Lịch sử nhập",
     "reports": "Báo cáo CDC"
   },
   "login": {
@@ -37,6 +38,10 @@
     "subtitle": "Danh sách tài khoản từ user-service (PostgreSQL)",
     "searchPlaceholder": "Tìm theo tên, username, email...",
     "createButton": "Tạo người dùng",
+    "importButton": "Nhập Excel",
+    "exportButton": "Xuất Excel",
+    "exportFilePrefix": "danh-sach-nguoi-dung",
+    "exportError": "Xuất file Excel thất bại",
     "refreshButton": "Làm mới",
     "fetchError": "Không thể tải danh sách người dùng",
     "columns": {
@@ -79,6 +84,42 @@
       "title": "Chi tiết người dùng",
       "updatedAt": "Cập nhật lần cuối",
       "loadError": "Không thể tải thông tin chi tiết"
+    },
+    "importModal": {
+      "title": "Nhập người dùng từ Excel",
+      "downloadTemplate": "Tải file mẫu (.xlsx)",
+      "templateError": "Tải file mẫu thất bại",
+      "dragText": "Nhấp hoặc kéo thả file .xlsx vào đây",
+      "dragHint": "Hỗ trợ định dạng .xlsx theo đúng cấu trúc file mẫu",
+      "selectFileWarning": "Vui lòng chọn file .xlsx để nhập",
+      "submit": "Bắt đầu nhập",
+      "cancel": "Đóng",
+      "importSuccess": "Nhập thành công {{success}}/{{total}} dòng",
+      "importError": "Nhập dữ liệu thất bại",
+      "summary": "Tổng: {{total}} | Thành công: {{success}} | Lỗi: {{error}}",
+      "rowColumn": "Dòng",
+      "messageColumn": "Chi tiết lỗi"
+    }
+  },
+  "importHistory": {
+    "title": "Lịch sử nhập dữ liệu",
+    "subtitle": "Theo dõi các lần nhập Excel và tải file kết quả chi tiết từng dòng",
+    "searchPlaceholder": "Tìm theo tên file...",
+    "fetchError": "Không thể tải lịch sử nhập",
+    "downloadButton": "Tải file kết quả",
+    "downloadError": "Tải file kết quả thất bại",
+    "categories": {
+      "all": "Tất cả loại"
+    },
+    "columns": {
+      "category": "Loại",
+      "originalFileName": "Tên file gốc",
+      "totalCount": "Tổng",
+      "successCount": "Thành công",
+      "errorCount": "Thất bại",
+      "createdBy": "Người nhập",
+      "createdAt": "Ngày giờ nhập",
+      "actions": "Tệp kết quả"
     }
   }
 }

@@ -5,6 +5,7 @@ import {
   AppstoreOutlined,
   UserOutlined,
   FileTextOutlined,
+  HistoryOutlined,
   LogoutOutlined,
 } from '@ant-design/icons';
 import { Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
@@ -39,6 +40,11 @@ export function LayoutAdmin() {
       label: t('menu.items'),
     },
     { key: ROUTES.ADMIN.USERS, icon: <UserOutlined />, label: t('menu.users') },
+    {
+      key: ROUTES.ADMIN.IMPORT_HISTORY,
+      icon: <HistoryOutlined />,
+      label: t('menu.importHistory'),
+    },
     {
       key: ROUTES.ADMIN.REPORTS,
       icon: <FileTextOutlined />,
